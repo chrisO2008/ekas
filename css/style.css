@@ -33,9 +33,17 @@ body {
 }
 
 @keyframes backgroundMove {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 [hidden] {
@@ -326,10 +334,21 @@ body {
 }
 
 @keyframes giftShake {
-    0%, 100% { transform: rotate(0); }
-    25% { transform: rotate(-8deg); }
-    50% { transform: rotate(8deg); }
-    75% { transform: rotate(-5deg); }
+    0%, 100% {
+        transform: rotate(0);
+    }
+
+    25% {
+        transform: rotate(-8deg);
+    }
+
+    50% {
+        transform: rotate(8deg);
+    }
+
+    75% {
+        transform: rotate(-5deg);
+    }
 }
 
 .welcome-section h1 {
@@ -538,7 +557,7 @@ body {
 
 .final-section {
     width: 100%;
-    max-width: 500px;
+    max-width: 760px;
 
     margin: auto;
 
@@ -655,7 +674,9 @@ body {
 }
 
 
-/* CANDLES */
+/* =====================================
+   CANDLES
+===================================== */
 
 .candles {
     position: absolute;
@@ -742,6 +763,7 @@ body {
         transform: rotate(8deg) scale(1.12);
     }
 }
+
 
 /* EXTINGUISH CANDLES */
 
@@ -1002,6 +1024,348 @@ body {
     *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+    }
+
+}
+
+
+/* =====================================
+   EKAS PHOTO GALLERY
+===================================== */
+
+.gallery-section {
+    width: 100%;
+    max-width: 760px;
+
+    margin: 65px auto 25px;
+
+    padding: 32px 28px;
+
+    border: 1px solid rgba(255,255,255,0.9);
+
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.76);
+
+    box-shadow: 0 18px 50px rgba(174,91,157,0.16);
+
+    backdrop-filter: blur(16px);
+
+    animation: cardEntrance 0.9s ease both;
+}
+
+
+.gallery-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+
+.gallery-kicker {
+    color: #c16b9f;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+
+.gallery-heading h2 {
+    color: #a64d91;
+
+    font-family: 'Dancing Script', cursive;
+
+    font-size: clamp(36px, 6vw, 48px);
+
+    margin: 8px 0;
+}
+
+
+.gallery-heading p,
+.gallery-footer {
+    color: #80667d;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+.photo-gallery {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+
+.gallery-photo {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    overflow: hidden;
+
+    padding: 6px;
+
+    border: 1px solid rgba(232,155,199,0.45);
+
+    border-radius: 19px;
+
+    background: #fff;
+
+    box-shadow: 0 7px 20px rgba(174,91,157,0.12);
+
+    cursor: zoom-in;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.gallery-photo:hover {
+    transform: translateY(-5px) rotate(-1deg);
+
+    box-shadow: 0 13px 28px rgba(174,91,157,0.2);
+}
+
+
+.gallery-photo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 14px;
+}
+
+
+.gallery-photo span {
+    position: absolute;
+
+    right: 13px;
+    bottom: 12px;
+
+    display: grid;
+    place-items: center;
+
+    width: 29px;
+    height: 29px;
+
+    border-radius: 50%;
+
+    color: #c65391;
+
+    background: rgba(255,255,255,0.9);
+
+    font-size: 19px;
+}
+
+
+.gallery-footer {
+    margin: 22px 0 0;
+
+    text-align: center;
+
+    font-style: italic;
+}
+
+
+/* =====================================
+   PHOTO LIGHTBOX
+===================================== */
+
+.photo-lightbox {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 65px 65px 55px;
+
+    background: rgba(39,20,39,0.92);
+}
+
+
+.photo-lightbox[hidden] {
+    display: none !important;
+}
+
+
+.photo-lightbox img {
+    display: block;
+
+    max-width: min(100%, 850px);
+
+    max-height: 82vh;
+
+    object-fit: contain;
+
+    border: 5px solid white;
+
+    border-radius: 12px;
+
+    box-shadow: 0 15px 55px rgba(0,0,0,0.35);
+}
+
+
+.lightbox-close,
+.lightbox-arrow {
+    position: absolute;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(255,255,255,0.55);
+
+    border-radius: 50%;
+
+    color: white;
+
+    background: rgba(255,255,255,0.15);
+
+    cursor: pointer;
+}
+
+
+.lightbox-close {
+    top: 18px;
+    right: 20px;
+
+    width: 44px;
+    height: 44px;
+
+    font-size: 30px;
+    line-height: 1;
+}
+
+
+.lightbox-arrow {
+    top: 50%;
+
+    width: 44px;
+    height: 44px;
+
+    font-size: 36px;
+
+    transform: translateY(-50%);
+}
+
+
+.lightbox-previous {
+    left: 15px;
+}
+
+
+.lightbox-next {
+    right: 15px;
+}
+
+
+.lightbox-counter {
+    position: absolute;
+
+    bottom: 13px;
+    left: 0;
+
+    width: 100%;
+
+    color: white !important;
+
+    text-align: center;
+
+    font-size: 12px !important;
+}
+
+
+body.lightbox-open {
+    overflow: hidden;
+}
+
+
+/* =====================================
+   GALLERY MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 576px) {
+
+    .gallery-section {
+        margin: 45px auto 10px;
+
+        padding: 25px 15px;
+
+        border-radius: 24px;
+    }
+
+    .photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 11px;
+    }
+
+    .gallery-photo {
+        padding: 5px;
+
+        border-radius: 15px;
+    }
+
+    .gallery-photo img {
+        border-radius: 11px;
+    }
+
+    .gallery-heading p {
+        font-size: 11px;
+    }
+
+    .photo-lightbox {
+        padding: 65px 48px 55px;
+    }
+
+    .photo-lightbox img {
+        max-height: 75vh;
+    }
+
+    .lightbox-previous {
+        left: 7px;
+    }
+
+    .lightbox-next {
+        right: 7px;
+    }
+
+    .lightbox-arrow {
+        width: 36px;
+        height: 36px;
+
+        font-size: 29px;
+    }
+
+}
+
+
+/* =====================================
+   VERY SMALL PHONES
+===================================== */
+
+@media (max-width: 360px) {
+
+    .gallery-section {
+        padding: 22px 11px;
+    }
+
+    .photo-gallery {
+        gap: 8px;
     }
 
 }

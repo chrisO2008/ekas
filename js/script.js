@@ -33,6 +33,8 @@ var cakeInstruction = document.getElementById("cakeInstruction");
 
 var birthdayFinalMessage = document.getElementById("birthdayFinalMessage");
 
+var gallerySection = document.getElementById("gallerySection");
+
 var candles = document.querySelector(".candles");
 
 
@@ -59,7 +61,7 @@ function createFloatingElements() {
 
         element.className = "floating-item";
 
-        element.innerHTML =
+        element.textContent =
             decorations[Math.floor(Math.random() * decorations.length)];
 
         element.style.left = Math.random() * 100 + "%";
@@ -94,7 +96,7 @@ function createButterflies() {
 
         butterfly.className = "butterfly";
 
-        butterfly.innerHTML = "🦋";
+        butterfly.textContent = "🦋";
 
         butterfly.style.left = Math.random() * 100 + "%";
 
@@ -180,6 +182,7 @@ function createConfetti() {
 
         confettiContainer.appendChild(confetti);
 
+
         setTimeout(function (item) {
 
             item.remove();
@@ -195,17 +198,72 @@ function createConfetti() {
    MUSIC CONTROL
 ===================================== */
 
+function updateMusicButton() {
+
+    var playing = !birthdayMusic.paused;
+
+    musicButton.textContent = playing ? "🎵" : "🔇";
+
+    musicButton.setAttribute(
+        "aria-pressed",
+        playing ? "true" : "false"
+    );
+
+    musicButton.setAttribute(
+        "aria-label",
+        playing ? "Pause birthday music" : "Play birthday music"
+    );
+
+}
+
+
+/* =====================================
+   AUTOMATIC MUSIC ON WEBSITE OPEN
+===================================== */
+
+// Attempt to start music immediately
+
+function startBirthdayMusic() {
+
+    birthdayMusic.play().then(function () {
+
+        updateMusicButton();
+
+    }).catch(function () {
+
+        // Browser may block automatic playback
+
+        updateMusicButton();
+
+    });
+
+}
+
+
+// Try playing when the page has loaded
+
+window.addEventListener("load", function () {
+
+    startBirthdayMusic();
+
+});
+
+
+/* =====================================
+   MUSIC ON/OFF BUTTON
+===================================== */
+
 musicButton.addEventListener("click", function () {
 
     if (birthdayMusic.paused) {
 
         birthdayMusic.play().then(function () {
 
-            musicButton.innerHTML = "🎵";
+            updateMusicButton();
 
         }).catch(function () {
 
-            musicButton.innerHTML = "🔇";
+            updateMusicButton();
 
         });
 
@@ -213,11 +271,16 @@ musicButton.addEventListener("click", function () {
 
         birthdayMusic.pause();
 
-        musicButton.innerHTML = "🔇";
+        updateMusicButton();
 
     }
 
 });
+
+
+birthdayMusic.addEventListener("play", updateMusicButton);
+
+birthdayMusic.addEventListener("pause", updateMusicButton);
 
 
 /* =====================================
@@ -230,21 +293,28 @@ openGift.addEventListener("click", function () {
 
     openGift.disabled = true;
 
+
     // Animate gift box
 
     giftWrapper.classList.add("opening");
 
-    // Start music after user interaction
 
-    birthdayMusic.play().then(function () {
+    // Backup music start after user interaction
 
-        musicButton.innerHTML = "🎵";
+    if (birthdayMusic.paused) {
 
-    }).catch(function () {
+        birthdayMusic.play().then(function () {
 
-        musicButton.innerHTML = "🔇";
+            updateMusicButton();
 
-    });
+        }).catch(function () {
+
+            updateMusicButton();
+
+        });
+
+    }
+
 
     // Wait for gift animation
 
@@ -294,47 +364,227 @@ blowCandles.addEventListener("click", function () {
 
     // Prevent multiple clicks
 
+    if (blowCandles.disabled) {
+        return;
+    }
+
     blowCandles.disabled = true;
+
 
     // Extinguish flames
 
     candles.classList.add("blown");
 
+
     // Update instruction
 
-    cakeInstruction.innerHTML =
+    cakeInstruction.textContent =
         "Your wish has been sent to the universe! ✨💗";
 
-    // Celebrate
+
+    // Celebration
 
     createConfetti();
 
-    setTimeout(function () {
+    setTimeout(createConfetti, 1000);
 
-        createConfetti();
-
-    }, 1000);
-
-    setTimeout(function () {
-
-        createConfetti();
-
-    }, 2200);
+    setTimeout(createConfetti, 2200);
 
 
-    // Show final message
+    // Show final message and gallery
 
     setTimeout(function () {
 
         birthdayFinalMessage.hidden = false;
 
-        blowCandles.innerHTML = "Birthday Magic! 💗";
+        blowCandles.textContent = "Birthday Magic! 💗";
+
+
+        // Reveal the photo gallery
+
+        gallerySection.hidden = false;
+
+
+        // Scroll down to the gallery
 
         window.scrollTo({
             top: document.body.scrollHeight,
             behavior: "smooth"
         });
 
-    }, 1000);
+    }, 1100);
+
+});
+
+
+/* =====================================
+   PHOTO GALLERY LIGHTBOX
+===================================== */
+
+var galleryButtons = Array.prototype.slice.call(
+    document.querySelectorAll(".gallery-photo")
+);
+
+var photoLightbox = document.getElementById("photoLightbox");
+
+var lightboxImage = document.getElementById("lightboxImage");
+
+var lightboxCounter = document.getElementById("lightboxCounter");
+
+var closeLightbox = document.getElementById("closeLightbox");
+
+var previousPhoto = document.getElementById("previousPhoto");
+
+var nextPhoto = document.getElementById("nextPhoto");
+
+var currentPhotoIndex = 0;
+
+var lastFocusedPhoto = null;
+
+
+/* =====================================
+   DISPLAY SELECTED PHOTO
+===================================== */
+
+function showLightboxPhoto(index) {
+
+    currentPhotoIndex =
+        (index + galleryButtons.length) % galleryButtons.length;
+
+    var imagePath =
+        galleryButtons[currentPhotoIndex].getAttribute("data-full");
+
+    lightboxImage.src = imagePath;
+
+    lightboxImage.alt =
+        "Ekas birthday memory " + (currentPhotoIndex + 1);
+
+    lightboxCounter.textContent =
+        (currentPhotoIndex + 1) + " of " + galleryButtons.length;
+
+}
+
+
+/* =====================================
+   OPEN LIGHTBOX
+===================================== */
+
+function openLightbox(index) {
+
+    lastFocusedPhoto = document.activeElement;
+
+    showLightboxPhoto(index);
+
+    photoLightbox.hidden = false;
+
+    document.body.classList.add("lightbox-open");
+
+    closeLightbox.focus();
+
+}
+
+
+/* =====================================
+   CLOSE LIGHTBOX
+===================================== */
+
+function hideLightbox() {
+
+    photoLightbox.hidden = true;
+
+    document.body.classList.remove("lightbox-open");
+
+    lightboxImage.src = "";
+
+
+    // Return keyboard focus to the selected picture
+
+    if (lastFocusedPhoto) {
+
+        lastFocusedPhoto.focus();
+
+    }
+
+}
+
+
+/* =====================================
+   CLICK GALLERY PHOTOS
+===================================== */
+
+galleryButtons.forEach(function (button, index) {
+
+    button.addEventListener("click", function () {
+
+        openLightbox(index);
+
+    });
+
+});
+
+
+/* =====================================
+   LIGHTBOX BUTTONS
+===================================== */
+
+closeLightbox.addEventListener("click", hideLightbox);
+
+
+previousPhoto.addEventListener("click", function () {
+
+    showLightboxPhoto(currentPhotoIndex - 1);
+
+});
+
+
+nextPhoto.addEventListener("click", function () {
+
+    showLightboxPhoto(currentPhotoIndex + 1);
+
+});
+
+
+/* =====================================
+   CLOSE WHEN BACKGROUND IS CLICKED
+===================================== */
+
+photoLightbox.addEventListener("click", function (event) {
+
+    if (event.target === photoLightbox) {
+
+        hideLightbox();
+
+    }
+
+});
+
+
+/* =====================================
+   KEYBOARD NAVIGATION
+===================================== */
+
+document.addEventListener("keydown", function (event) {
+
+    if (photoLightbox.hidden) {
+        return;
+    }
+
+    if (event.key === "Escape") {
+
+        hideLightbox();
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        showLightboxPhoto(currentPhotoIndex - 1);
+
+    }
+
+    if (event.key === "ArrowRight") {
+
+        showLightboxPhoto(currentPhotoIndex + 1);
+
+    }
 
 });
