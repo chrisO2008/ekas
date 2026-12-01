@@ -1,0 +1,1007 @@
+/* =====================================
+   EKAS BIRTHDAY WONDERLAND
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    font-family: 'Poppins', sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #ffe5f0,
+        #f4dcff,
+        #fff0f5,
+        #eadcff
+    );
+
+    background-size: 300% 300%;
+    animation: backgroundMove 12s ease infinite;
+}
+
+@keyframes backgroundMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================
+   FLOATING BACKGROUND
+===================================== */
+
+.floating-elements {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-item {
+    position: absolute;
+    bottom: -60px;
+    animation: floatUp linear infinite;
+    opacity: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    15%, 85% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* =====================================
+   BUTTERFLIES
+===================================== */
+
+.butterfly {
+    position: absolute;
+    font-size: 28px;
+    animation: butterflyFly linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes butterflyFly {
+    0% {
+        transform: translate(-50px, 100vh) rotate(0deg);
+    }
+
+    25% {
+        transform: translate(30px, 70vh) rotate(15deg);
+    }
+
+    50% {
+        transform: translate(-40px, 45vh) rotate(-15deg);
+    }
+
+    75% {
+        transform: translate(50px, 20vh) rotate(15deg);
+    }
+
+    100% {
+        transform: translate(-30px, -100px) rotate(-10deg);
+    }
+}
+
+
+/* =====================================
+   FLOWER PETALS
+===================================== */
+
+.petal {
+    position: absolute;
+    top: -30px;
+    width: 12px;
+    height: 17px;
+
+    background: #ffb5d3;
+
+    border-radius: 80% 0 80% 0;
+
+    opacity: 0.7;
+
+    animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(110vh) translateX(100px) rotate(720deg);
+    }
+}
+
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.birthday-container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 70px 20px 35px;
+}
+
+
+/* =====================================
+   WELCOME CARD
+===================================== */
+
+.welcome-section {
+    width: 100%;
+    max-width: 440px;
+
+    margin: auto;
+    padding: 45px 30px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.78);
+
+    border: 1px solid white;
+    border-radius: 32px;
+
+    box-shadow: 0 20px 60px rgba(174,91,157,0.16);
+
+    backdrop-filter: blur(20px);
+
+    animation: cardEntrance 1s ease;
+}
+
+.small-heading {
+    color: #c16b9f;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+
+/* =====================================
+   ANIMATED GIFT BOX
+===================================== */
+
+.gift-wrapper {
+    width: 150px;
+    height: 145px;
+
+    margin: 15px auto 25px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gift-box {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.gift-body {
+    position: absolute;
+
+    width: 90px;
+    height: 75px;
+
+    left: 5px;
+    bottom: 0;
+
+    background: linear-gradient(
+        135deg,
+        #ffb84d,
+        #ffdf69
+    );
+
+    border-radius: 8px;
+
+    box-shadow: 0 10px 20px rgba(180,100,70,0.2);
+}
+
+.gift-ribbon {
+    position: absolute;
+
+    width: 17px;
+    height: 100%;
+
+    left: 36px;
+
+    background: #e94378;
+}
+
+.gift-lid {
+    position: absolute;
+
+    width: 108px;
+    height: 25px;
+
+    left: -4px;
+    top: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #ffd46c,
+        #ffb43e
+    );
+
+    border-radius: 7px;
+
+    z-index: 2;
+
+    transition: transform 0.8s ease;
+}
+
+.lid-ribbon {
+    position: absolute;
+
+    width: 18px;
+    height: 100%;
+
+    left: 45px;
+
+    background: #e94378;
+}
+
+.gift-bow {
+    position: absolute;
+
+    width: 38px;
+    height: 22px;
+
+    top: -17px;
+    left: 35px;
+
+    border: 7px solid #e94378;
+
+    border-radius: 50% 50% 0 50%;
+
+    transform: rotate(-15deg);
+}
+
+.gift-sparkle {
+    position: absolute;
+
+    right: 0;
+    top: 0;
+
+    font-size: 25px;
+
+    animation: sparkle 1.5s infinite;
+}
+
+@keyframes sparkle {
+    50% {
+        transform: scale(1.4) rotate(20deg);
+    }
+}
+
+.gift-wrapper.opening .gift-lid {
+    transform: translate(20px, -65px) rotate(25deg);
+}
+
+.gift-wrapper.opening .gift-box {
+    animation: giftShake 0.6s ease;
+}
+
+@keyframes giftShake {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+    75% { transform: rotate(-5deg); }
+}
+
+.welcome-section h1 {
+    color: #a64d91;
+
+    font-family: 'Dancing Script', cursive;
+
+    font-size: clamp(48px, 8vw, 68px);
+
+    font-weight: 700;
+
+    margin-bottom: 15px;
+}
+
+.welcome-text {
+    color: #80667d;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.surprise-button {
+    border: none;
+
+    padding: 15px 30px;
+
+    border-radius: 50px;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #ed78b7,
+        #bd79e7
+    );
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 10px 25px rgba(194,102,181,0.3);
+
+    transition: all 0.3s ease;
+}
+
+.surprise-button:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 15px 30px rgba(194,102,181,0.4);
+}
+
+.surprise-button:active {
+    transform: scale(0.96);
+}
+
+.surprise-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   BIRTHDAY REVEAL
+===================================== */
+
+.birthday-section {
+    width: 100%;
+    max-width: 580px;
+
+    margin: auto;
+
+    text-align: center;
+
+    animation: cardEntrance 1s ease;
+}
+
+.birthday-crown {
+    font-size: 55px;
+    margin-bottom: 12px;
+
+    animation: crownFloat 2s infinite ease-in-out;
+}
+
+@keyframes crownFloat {
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.birthday-title {
+    color: #a64d91;
+
+    font-family: 'Dancing Script', cursive;
+
+    font-size: clamp(48px, 8vw, 75px);
+
+    line-height: 1.2;
+}
+
+.birthday-title span {
+    display: block;
+
+    color: #df65aa;
+
+    font-size: 1.35em;
+
+    text-shadow: 0 5px 20px rgba(222,101,170,0.2);
+}
+
+.birthday-subtitle {
+    color: #80667d;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 20px 0;
+}
+
+.birthday-decoration {
+    font-size: 30px;
+    margin: 20px 0;
+
+    animation: decorationFloat 3s infinite ease-in-out;
+}
+
+@keyframes decorationFloat {
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+/* =====================================
+   BIRTHDAY LETTER
+===================================== */
+
+.message-card {
+    width: 100%;
+
+    padding: 35px 30px;
+    margin: 25px auto;
+
+    border-radius: 28px;
+
+    background: rgba(255,255,255,0.88);
+
+    border: 1px solid white;
+
+    box-shadow: 0 15px 40px rgba(185,103,171,0.15);
+
+    animation: cardEntrance 1s ease;
+}
+
+.letter-decoration {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.letter-label {
+    color: #d27aaa !important;
+
+    font-size: 10px !important;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+}
+
+.message-card h2 {
+    color: #b65c9b;
+
+    font-family: 'Dancing Script', cursive;
+
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.letter-divider {
+    color: #df8cbb;
+    margin-bottom: 18px;
+}
+
+.letter-message {
+    color: #765e73;
+
+    font-size: 13px;
+    line-height: 2;
+
+    white-space: pre-line;
+}
+
+.card-footer {
+    color: #c16ca9;
+    font-size: 12px;
+    margin-top: 22px;
+    font-style: italic;
+}
+
+
+/* =====================================
+   FINAL CELEBRATION
+===================================== */
+
+.final-section {
+    width: 100%;
+    max-width: 500px;
+
+    margin: auto;
+
+    text-align: center;
+
+    animation: cardEntrance 1s ease;
+}
+
+.final-sparkle {
+    font-size: 45px;
+    animation: sparkle 1.5s infinite;
+}
+
+.final-section h1 {
+    color: #a64d91;
+
+    font-family: 'Dancing Script', cursive;
+
+    font-size: clamp(40px, 8vw, 58px);
+
+    margin: 15px 0;
+}
+
+
+/* =====================================
+   CSS BIRTHDAY CAKE
+===================================== */
+
+.cake-container {
+    position: relative;
+
+    width: 260px;
+    height: 230px;
+
+    margin: 25px auto;
+}
+
+.cake {
+    position: absolute;
+
+    width: 220px;
+    height: 135px;
+
+    bottom: 12px;
+    left: 20px;
+}
+
+.cake-top {
+    position: absolute;
+
+    width: 220px;
+    height: 38px;
+
+    top: 0;
+
+    background: #ffb6d2;
+
+    border-radius: 50%;
+    border-bottom: 6px solid #e98db5;
+
+    z-index: 3;
+}
+
+.cake-middle {
+    position: absolute;
+
+    width: 210px;
+    height: 45px;
+
+    top: 20px;
+    left: 5px;
+
+    background: linear-gradient(
+        #ffe1ee,
+        #ffadd0
+    );
+
+    border-radius: 10px 10px 18px 18px;
+
+    z-index: 2;
+}
+
+.cake-bottom {
+    position: absolute;
+
+    width: 220px;
+    height: 65px;
+
+    bottom: 0;
+
+    background: linear-gradient(
+        #f28cb9,
+        #d969a0
+    );
+
+    border-radius: 12px 12px 22px 22px;
+
+    box-shadow: inset 0 -8px 0 rgba(160,60,110,0.12);
+}
+
+.cake-plate {
+    position: absolute;
+
+    width: 245px;
+    height: 15px;
+
+    bottom: -12px;
+    left: -12px;
+
+    background: #fff;
+    border-radius: 50%;
+
+    box-shadow: 0 5px 10px rgba(160,90,130,0.2);
+}
+
+
+/* CANDLES */
+
+.candles {
+    position: absolute;
+
+    top: 15px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 25px;
+
+    z-index: 5;
+}
+
+.candle {
+    position: relative;
+
+    width: 13px;
+    height: 60px;
+}
+
+.candle-stick {
+    position: absolute;
+
+    bottom: 0;
+
+    width: 13px;
+    height: 48px;
+
+    background: repeating-linear-gradient(
+        135deg,
+        #fff 0px,
+        #fff 5px,
+        #f5a6c7 5px,
+        #f5a6c7 9px
+    );
+
+    border-radius: 4px 4px 2px 2px;
+}
+
+.wick {
+    position: absolute;
+
+    width: 3px;
+    height: 7px;
+
+    background: #65404d;
+
+    top: 5px;
+    left: 5px;
+}
+
+.flame {
+    position: absolute;
+
+    width: 15px;
+    height: 22px;
+
+    background: linear-gradient(
+        #fff8a0,
+        #ffb02e,
+        #ff6b35
+    );
+
+    border-radius: 50% 50% 50% 50%;
+
+    top: -16px;
+    left: -1px;
+
+    transform-origin: center bottom;
+
+    animation: flameDance 0.6s infinite alternate;
+
+    filter: drop-shadow(0 0 8px #ffb84d);
+}
+
+@keyframes flameDance {
+    from {
+        transform: rotate(-8deg) scale(1);
+    }
+
+    to {
+        transform: rotate(8deg) scale(1.12);
+    }
+}
+
+/* EXTINGUISH CANDLES */
+
+.candles.blown .flame {
+    animation: blowOut 0.5s forwards;
+}
+
+@keyframes blowOut {
+    to {
+        opacity: 0;
+        transform: translateY(-25px) scale(0);
+    }
+}
+
+.cake-instruction {
+    color: #80667d;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    margin: 15px auto 22px;
+}
+
+.final-section p {
+    color: #80667d;
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.final-section h2 {
+    color: #d65ba6;
+
+    font-size: 23px;
+    font-weight: 700;
+
+    margin-top: 20px;
+}
+
+.final-hearts {
+    font-size: 28px;
+    margin-top: 20px;
+
+    animation: heartPulse 1.5s infinite;
+}
+
+@keyframes heartPulse {
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+
+/* =====================================
+   MUSIC BUTTON
+===================================== */
+
+.music-button {
+    position: fixed;
+
+    top: 20px;
+    right: 20px;
+
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid white;
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.85);
+
+    font-size: 20px;
+
+    box-shadow: 0 5px 20px rgba(180,90,150,0.2);
+
+    cursor: pointer;
+
+    z-index: 10;
+
+    transition: 0.3s ease;
+}
+
+.music-button:hover {
+    transform: rotate(15deg) scale(1.1);
+}
+
+
+/* =====================================
+   CONFETTI
+===================================== */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+
+    width: 9px;
+    height: 13px;
+
+    pointer-events: none;
+
+    z-index: 20;
+
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+
+/* =====================================
+   SCREEN ANIMATIONS
+===================================== */
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 576px) {
+
+    .birthday-container {
+        padding: 75px 18px 35px;
+    }
+
+    .welcome-section {
+        padding: 38px 22px;
+        border-radius: 27px;
+    }
+
+    .gift-wrapper {
+        transform: scale(0.9);
+    }
+
+    .welcome-section h1 {
+        font-size: 55px;
+    }
+
+    .welcome-text {
+        font-size: 13px;
+    }
+
+    .birthday-section {
+        max-width: 100%;
+    }
+
+    .birthday-title {
+        font-size: 48px;
+    }
+
+    .birthday-subtitle {
+        font-size: 12px;
+    }
+
+    .birthday-decoration {
+        font-size: 25px;
+    }
+
+    .message-card {
+        padding: 28px 20px;
+        border-radius: 24px;
+    }
+
+    .message-card h2 {
+        font-size: 32px;
+    }
+
+    .letter-message {
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .cake-container {
+        transform: scale(0.88);
+        margin-top: 10px;
+        margin-bottom: 5px;
+    }
+
+    .final-section h1 {
+        font-size: 42px;
+    }
+
+    .music-button {
+        width: 43px;
+        height: 43px;
+
+        top: 15px;
+        right: 15px;
+    }
+
+}
+
+
+/* =====================================
+   SMALL PHONES
+===================================== */
+
+@media (max-width: 360px) {
+
+    .birthday-container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .welcome-section {
+        padding: 32px 18px;
+    }
+
+    .welcome-section h1 {
+        font-size: 47px;
+    }
+
+    .birthday-title {
+        font-size: 42px;
+    }
+
+    .message-card {
+        padding: 23px 16px;
+    }
+
+    .cake-container {
+        transform: scale(0.78);
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .surprise-button {
+        padding: 13px 23px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+}
